@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RU/BR/LC 汇总看板 · 大宗商品数据看板导航中心</title>
+<title>RU/BR/LC · 专题 汇总看板 · 大宗商品数据看板导航中心</title>
 <style>
   :root{
     --bg:#f4f6f9; --card:#ffffff; --line:#e5e9f0; --ink:#1f2937; --sub:#6b7280;
     --ru:#b45309; --ru-bg:#fdf4e3; --br:#2563eb; --br-bg:#eaf1fe; --lc:#7c3aed; --lc-bg:#f3eefe;
+    --tp:#0f766e; --tp-bg:#e6f5f2;
     --up:#d92c2c; --down:#0f9d58;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -22,37 +23,38 @@
   header h1{font-size:23px; font-weight:700; letter-spacing:1px;}
   header .sub{margin-top:4px; color:#c8d6e5; font-size:13px;}
   .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px;}
-  .dot.ru{background:var(--ru);} .dot.br{background:var(--br);} .dot.lc{background:var(--lc);}
-  /* ===== 品种卡片 ===== */
-  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; flex:1;}
-  @media(max-width:1100px){.grid{grid-template-columns:1fr;}}
+  .dot.ru{background:var(--ru);} .dot.br{background:var(--br);} .dot.lc{background:var(--lc);} .dot.tp{background:var(--tp);}
+  /* ===== 品种卡片：2×2 ===== */
+  .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; flex:1;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;}}
   .panel{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
     display:flex; flex-direction:column; box-shadow:0 2px 8px rgba(16,24,40,.06);}
-  .panel-head{padding:18px 22px 16px;}
+  .panel-head{padding:16px 22px 14px;}
   .panel-head .row1{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
   .panel-head .row1 > div:first-child{flex:1; min-width:0;}
   .pname{font-size:21.5px; font-weight:700; display:flex; align-items:center; gap:9px;}
   a.enter{display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-size:13.5px; font-weight:700;
-    color:#fff; padding:10px 20px; border-radius:9px; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); white-space:nowrap; flex:0 0 auto;}
+    color:#fff; padding:9px 18px; border-radius:9px; transition:.15s; box-shadow:0 1px 2px rgba(0,0,0,.15); white-space:nowrap; flex:0 0 auto;}
   a.enter:hover{filter:brightness(1.08); transform:translateY(-1px);}
-  a.enter.ru{background:var(--ru);} a.enter.br{background:var(--br);} a.enter.lc{background:var(--lc);}
+  a.enter.ru{background:var(--ru);} a.enter.br{background:var(--br);} a.enter.lc{background:var(--lc);} a.enter.tp{background:var(--tp);}
   /* 页面导航 */
   .nav{padding:0 22px 16px; border-top:1px dashed var(--line); margin:0; flex:1; display:flex; flex-direction:column;}
-  .nav .t{font-size:12.5px; font-weight:700; color:var(--sub); letter-spacing:1px; padding:14px 0 12px;}
-  .nav-grid{display:grid; grid-template-columns:1fr; gap:10px; align-content:start;}
+  .nav .t{font-size:12.5px; font-weight:700; color:var(--sub); letter-spacing:1px; padding:12px 0 10px;}
+  .nav-grid{display:grid; grid-template-columns:1fr; gap:9px; align-content:start;}
   .nav-grid a{display:flex; align-items:center; gap:8px; text-decoration:none; font-size:13.5px; color:#334155;
     background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px; transition:.12s;}
   .nav-grid a:hover{border-color:#93c5fd; background:#f0f7ff; color:#1d4ed8; transform:translateY(-1px);}
   .nav-grid a .no{font-size:10.5px; font-weight:700; color:#fff; border-radius:5px; padding:1px 5px; flex:0 0 auto;}
-  .no-ru{background:var(--ru);} .no-br{background:var(--br);} .no-lc{background:var(--lc);}
+  .no-ru{background:var(--ru);} .no-br{background:var(--br);} .no-lc{background:var(--lc);} .no-tp{background:var(--tp);}
   .nav-grid a .nm{white-space:normal; line-height:1.35;}
-  /* LC 新版全览：全宽分组行 */
-  .nav-grid a.tabrow{grid-column:1 / -1; display:flex; flex-direction:column; gap:4px; padding:13px 16px;
+  /* 全宽分组行 */
+  .nav-grid a.tabrow{grid-column:1 / -1; display:flex; flex-direction:column; gap:4px; padding:12px 16px;
     background:#fff; border:1px solid var(--line); border-radius:10px; text-decoration:none; transition:.12s;}
   .nav-grid a.tabrow:hover{border-color:#c4b5fd; background:#f7f4ff; transform:translateY(-1px);}
   .nav-grid a.tabrow .tt{font-size:16.5px; font-weight:700; color:var(--lc); line-height:1.3;}
   .nav-grid a.tabrow[href*="n-rubber-dashboard"] .tt{color:var(--ru);}
   .nav-grid a.tabrow[href*="s-rubber-dashboard"] .tt{color:var(--br);}
+  .nav-grid a.tabrow[href*="michelin"] .tt{color:var(--tp);}
   .nav-grid a.tabrow .tn{font-size:12.5px; color:var(--sub); font-weight:400;}
   .nav-grid .grp{grid-column:1 / -1; font-size:12px; font-weight:700; color:var(--sub);
     letter-spacing:1px; padding:10px 0 2px;}
@@ -65,11 +67,11 @@
 <div class="wrap">
 
   <header>
-    <h1>RU / BR / LC 汇总看板</h1>
-    <div class="sub">天然胶（RU）· 合成胶（BR）· 碳酸锂（LC）三品种数据看板统一入口 —— 下方按品种列出各看板页面，点击即可直达</div>
+    <h1>RU / BR / LC · 专题 汇总看板</h1>
+    <div class="sub">天然胶（RU）· 合成胶（BR）· 锂（LC）· 专题及跟踪 —— 四张卡片 2×2 排列，点击即可直达</div>
   </header>
 
-  <!-- 三个品种卡片 -->
+  <!-- 四张卡片：2×2 -->
   <div class="grid">
 
     <!-- ==================== RU 天然胶 ==================== -->
@@ -114,12 +116,12 @@
       </div>
     </section>
 
-    <!-- ==================== LC 碳酸锂 ==================== -->
+    <!-- ==================== LC 锂 ==================== -->
     <section class="panel">
       <div class="panel-head">
         <div class="row1">
           <div>
-            <div class="pname"><span class="dot lc"></span>碳酸锂</div>
+            <div class="pname"><span class="dot lc"></span>锂</div>
           </div>
           <a class="enter lc" href="https://nekomorning.github.io/lithium-dashboard/" target="_blank">进入看板 ↗</a>
         </div>
@@ -135,18 +137,36 @@
       </div>
     </section>
 
+    <!-- ==================== 专题及跟踪 ==================== -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="row1">
+          <div>
+            <div class="pname"><span class="dot tp"></span>专题及跟踪</div>
+          </div>
+          <a class="enter tp" href="https://nekomorning.github.io/commodity-hub/michelin.html" target="_blank">专题列表 ↗</a>
+        </div>
+      </div>
+<div class="nav">
+        <div class="t">📁 专题导航</div>
+        <div class="nav-grid">
+          <a class="tabrow" href="https://nekomorning.github.io/commodity-hub/michelin.html" target="_blank"><span class="tt">轮胎</span><span class="tn">米其林月度 sell-in 季节图：定基指数 / 当月同比 / 累计同比 + 美欧进口依赖度</span></a>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <footer>
-    <div>本页为 <span class="hl">RU / BR / LC 三品种数据看板导航中心</span>，所有数据均来自各看板的最新构建产物，本页仅作入口。</div>
-    <div>天然胶看板 <span class="hl">nekomorning.github.io/n-rubber-dashboard</span> · 合成胶看板 <span class="hl">nekomorning.github.io/s-rubber-dashboard</span> · 碳酸锂看板 <span class="hl">nekomorning.github.io/lithium-dashboard</span></div>
+    <div>本页为 <span class="hl">RU / BR / LC · 专题 汇总看板导航中心</span>，所有数据均来自各看板的最新构建产物，本页仅作入口。</div>
+    <div>天然胶 <span class="hl">n-rubber-dashboard</span> · 合成胶 <span class="hl">s-rubber-dashboard</span> · 锂 <span class="hl">lithium-dashboard</span> · 专题及跟踪 <span class="hl">michelin.html</span></div>
   </footer>
 
 </div>
 <div id="lockScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:99999;background:linear-gradient(135deg,#eef2f7 0%,#e2e8f0 100%);display:flex;align-items:center;justify-content:center;font-family:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
   <div style="background:#fff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 20px 60px rgba(30,42,58,.18);width:340px;padding:36px 34px 30px;text-align:center;">
     <div style="width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#1e2a3a,#2d3f57);display:flex;align-items:center;justify-content:center;font-size:26px;">🔒</div>
-    <div style="font-size:19px;font-weight:700;color:#1e2a3a;letter-spacing:.5px;">RU / BR / LC 汇总看板</div>
+    <div style="font-size:19px;font-weight:700;color:#1e2a3a;letter-spacing:.5px;">RU / BR / LC · 专题 汇总看板</div>
     <div style="font-size:12.5px;color:#7b8aa0;margin:6px 0 20px;">请输入访问密码以继续</div>
     <input id="lockPwd" type="password" placeholder="输入密码" autocomplete="off"
       style="width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;outline:none;text-align:center;background:#f8fafc;"
