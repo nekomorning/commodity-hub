@@ -21,6 +21,7 @@ body.side-open .side-mask{display:block}
 .view-toggle button{border:none;background:transparent;padding:6px 14px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--muted);font-family:inherit}
 .view-toggle button.active{background:var(--navy);color:#fff}
 #viewNR, #viewDays{display:none}
+body.view-total #viewRaw{display:none}
 body.view-raw #viewTotal{display:none}
 body.view-raw #viewRaw{display:block}
 body.view-nr #viewTotal, body.view-nr #viewRaw, body.view-nr #viewDays{display:none}
@@ -51,11 +52,11 @@ details .card .card{padding:14px 16px}
 .empty{padding:20px;color:var(--muted);text-align:center}
 @media(max-width:1050px){.grid2{grid-template-columns:1fr}}
 @media(max-width:900px){.wrap{padding:16px}.view-toggle{top:8px;right:8px}}
-</style></head><body class="view-raw">
+</style></head><body class="view-nr">
 <button class="side-btn" id="sideBtn" title="展开目录">目<br>录</button>
 <div class="view-toggle" role="tablist">
-<button id="btnRaw" class="active" onclick="setView('raw')">原材料库存</button>
-<button id="btnNr" onclick="setView('nr')">天胶库存模拟</button>
+<button id="btnNr" class="active" onclick="setView('nr')">天胶库存模拟</button>
+<button id="btnRaw" onclick="setView('raw')">原材料库存</button>
 <button id="btnTotal" onclick="setView('total')">总库存</button>
 <button id="btnDays" onclick="setView('days')">总库存天数</button>
 </div>
@@ -73,7 +74,7 @@ details .card .card{padding:14px 16px}
 </aside>
 <div class="wrap">
 <h1>轮胎厂库存周期：全球 → 地区 → 公司（2015–2026）</h1>
-<div class="note">共 21 家轮胎厂，目录按 2026 全球轮胎 75 强排名排序。右上角可切换<b>原材料库存</b>（剔除胶价，默认视图）、<b>天胶库存模拟</b>（原材料×1/3÷胶价折万吨＋中国深色胶社库）、<b>总库存</b>（剔除通胀）与<b>总库存天数</b>（÷单季营业成本）四个指标视图。<b>库存线往上＝库存高（天数视图：往上线＝周转天数变长），往下＝去库</b>；胶价为 TSR20 泰混美元原价（USD/kg，未指数化）：往上＝价格低，往下＝价格高。<b>加总口径：先把成员名义美元库存金额加总，再对加总金额剔除价格影响（总库存÷CPI、原材料÷胶价），再指数化</b>；成员固定（大陆轮胎 2025 年起未披露、不进入总库存/原材料加总），成员内部 ≤3 个季度的缺口按线性插值补齐，仅展示成员齐备的期间；5 家序列不连续的公司（固铂轮胎、佳通轮胎（SGX）、东洋轮胎、S佳通、浦林成山）不进入任何汇总。</div>
+<div class="note">共 21 家轮胎厂，目录按 2026 全球轮胎 75 强排名排序。右上角可切换<b>天胶库存模拟</b>（原材料×1/3÷胶价折万吨＋中国深色胶社库，默认视图）、<b>原材料库存</b>（剔除胶价）、<b>总库存</b>（剔除通胀）与<b>总库存天数</b>（÷单季营业成本）四个指标视图。<b>库存线往上＝库存高（天数视图：往上线＝周转天数变长），往下＝去库</b>；胶价为 TSR20 泰混美元原价（USD/kg，未指数化）：往上＝价格低，往下＝价格高。<b>加总口径：先把成员名义美元库存金额加总，再对加总金额剔除价格影响（总库存÷CPI、原材料÷胶价），再指数化</b>；成员固定（大陆轮胎 2025 年起未披露、不进入总库存/原材料加总），成员内部 ≤3 个季度的缺口按线性插值补齐，仅展示成员齐备的期间；5 家序列不连续的公司（固铂轮胎、佳通轮胎（SGX）、东洋轮胎、S佳通、浦林成山）不进入任何汇总。</div>
 <section id="viewTotal"><div class="lead"><b>读图口径：</b>每张图左侧为时间序列（蓝实线＝<b>剔除通胀后的实际总库存指数</b>、左轴；橙虚线＝TSR20 泰混美元价、右轴，美元/公斤），右侧为分年份季节性曲线。<b>加总口径：先把成员名义美元库存金额加总，再对加总金额剔除通胀（÷当期美国 CPI），再指数化</b>——不是各公司先指数化再平均。指数基期：美国 2015 年均值=100，中国/日韩 2015Q4=100（当年最早披露点），欧盟/全球 2021Q4=100。<b>胶价直接用美元原价，不做指数化</b>，为与库存方向对照仍保持「往上＝价格低」。同比/金额明细见配套 Excel。</div>
 
 <h2 id="global-sec">一、全球加总</h2>
@@ -548,10 +549,11 @@ details .card .card{padding:14px 16px}
 </div>
 <script>
 var btnT=document.getElementById('btnTotal'),btnD=document.getElementById('btnDays'),btnR=document.getElementById('btnRaw'),btnN=document.getElementById('btnNr');
-var curView='raw';
+var curView='nr';
 var SUF={total:'',days:'-days',raw:'-raw',nr:'-nr'};
 function setView(v){
   curView=v;
+  document.body.classList.toggle('view-total',v==='total');
   document.body.classList.toggle('view-raw',v==='raw');
   document.body.classList.toggle('view-nr',v==='nr');
   document.body.classList.toggle('view-days',v==='days');
